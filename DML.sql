@@ -76,3 +76,32 @@ VALUES
 (8, 8, 'Card', 'Paid', 32.00, '2026-12-05 18:30:00', 'TXN008');
 
 
+SELECT setval(
+    pg_get_serial_sequence('customers', 'customer_id'),
+    (SELECT MAX(customer_id) FROM customers)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('restaurants', 'restaurant_id'),
+    (SELECT MAX(restaurant_id) FROM restaurants)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('menu_items', 'item_id'),
+    (SELECT MAX(item_id) FROM menu_items)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('orders', 'order_id'),
+    (SELECT MAX(order_id) FROM orders)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('order_items', 'order_item_id'),
+    (SELECT MAX(order_item_id) FROM order_items)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('payments', 'payment_id'),
+    (SELECT MAX(payment_id) FROM payments)
+);
