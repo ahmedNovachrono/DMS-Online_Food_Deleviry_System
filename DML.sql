@@ -1,5 +1,3 @@
-
-
 -- 1. CUSTOMERS
 INSERT INTO customers
 (customer_id, full_name, email, phone)
