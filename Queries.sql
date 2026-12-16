@@ -17,12 +17,12 @@ ORDER BY total_revenue DESC
 LIMIT 5;
 
 
--- QUERY 2: Customers with the Highest Spending
+-- QUERY 2: Customer Spending Analysis
 
 SELECT
     c.customer_id,
-    c.full_name,
-    c.email,
+    UPPER(c.full_name) AS customer_name,
+    LOWER(c.email) AS customer_email,
     COUNT(o.order_id) AS total_orders,
     SUM(o.total_amount) AS total_spent,
     ROUND(AVG(o.total_amount), 2) AS average_spending
