@@ -83,7 +83,6 @@ ORDER BY
     sales_month;
 
 
-
 -- QUERY 5: Payment Analysis by Restaurant
 
 SELECT
