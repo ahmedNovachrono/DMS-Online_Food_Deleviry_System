@@ -1,9 +1,4 @@
 
--- ==========================================
--- DML.sql
--- ONLINE FOOD DELIVERY SYSTEM
--- SAMPLE DATA
--- ==========================================
 
 -- 1. CUSTOMERS
 INSERT INTO customers
@@ -37,7 +32,6 @@ VALUES
 (6, 3, 'Fresh Salad', 'Salad', 'Healthy vegetable salad', 8.00, TRUE);
 
 -- 4. ORDERS
--- total_amount is generated automatically
 INSERT INTO orders
 (order_id, customer_id, restaurant_id, order_date,
  order_status, subtotal, delivery_fee, discount_amount)
@@ -53,7 +47,6 @@ VALUES
 (8, 4, 2, '2026-12-05 18:00:00', 'Delivered', 28.00, 4.00, 0.00);
 
 -- 5. ORDER ITEMS
--- line_total is generated automatically
 INSERT INTO order_items
 (order_item_id, order_id, item_id, quantity, unit_price)
 OVERRIDING SYSTEM VALUE
@@ -84,4 +77,4 @@ VALUES
 (7, 7, 'Digital Wallet', 'Paid', 13.00, '2026-12-02 12:30:00', 'TXN007'),
 (8, 8, 'Card', 'Paid', 32.00, '2026-12-05 18:30:00', 'TXN008');
 
--- END OF DML
+
