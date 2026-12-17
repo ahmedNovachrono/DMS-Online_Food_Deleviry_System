@@ -59,3 +59,24 @@ INSERT INTO payments (order_id, payment_method, payment_status, amount, paid_at,
     (6, 'Digital Wallet', 'Refunded', 255.00, CURRENT_TIMESTAMP, 'TXN-1006');
 
 
+
+UPDATE orders
+SET order_status = 'Out for Delivery'
+WHERE order_id = 5;
+
+
+UPDATE payments
+SET payment_status = 'Paid',
+    paid_at = CURRENT_TIMESTAMP
+WHERE order_id = 5;
+
+
+UPDATE menu_items
+SET price = 250.00,
+    is_available = TRUE
+WHERE item_id = 3;
+
+
+DELETE FROM orders
+WHERE order_id = 6
+  AND order_status = 'Cancelled';
