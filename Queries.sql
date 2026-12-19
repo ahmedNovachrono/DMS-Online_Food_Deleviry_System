@@ -123,3 +123,134 @@ JOIN restaurants AS r ON r.restaurant_id = o.restaurant_id
 --Query 8: Payments by Restaurant
 SELECT * FROM payments WHERE order_id IN ( SELECT order_id FROM order_items WHERE item_id IN (
 SELECT m.item_id FROM menu_items AS m JOIN restaurants AS r ON m.restaurant_id = r.restaurant_id WHERE r.restaurant_name = 'Mediterranean Grill'));
+
+
+-- QUERY 9: Restaurant Performance Including Zero-Order Restaurants
+SELECT
+    r.restaurant_id,
+    r.restaurant_name,
+    r.city,
+    r.average_rating,
+    r.is_open,
+    COUNT(o.order_id) AS delivered_orders,
+    COALESCE(SUM(o.total_amount), 0) AS total_revenue
+FROM restaurants r
+LEFT JOIN orders o
+    ON r.restaurant_id = o.restaurant_id
+    AND o.order_status = 'Delivered'
+GROUP BY
+    r.restaurant_id,
+    r.restaurant_name,
+    r.city,
+    r.average_rating,
+    r.is_open
+ORDER BY total_revenue DESC;
+
+
+
+-- QUERY 10: Menu Items That Have Never Been Ordered
+SELECT
+    m.item_id,
+    m.item_name,
+    m.category,
+    m.price,
+    r.restaurant_name
+FROM menu_items m
+JOIN restaurants r
+    ON m.restaurant_id = r.restaurant_id
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM order_items oi
+    WHERE oi.item_id = m.item_id
+)
+ORDER BY r.restaurant_name, m.item_name;
+
+
+-- QUERY 11: Orders with Unpaid or Missing Payments
+SELECT
+    o.order_id,
+    c.full_name AS customer_name,
+    o.order_status,
+    o.total_amount,
+    COALESCE(p.payment_status, 'No Payment Record') AS payment_status,
+    p.payment_method
+FROM orders o
+JOIN customers c
+    ON o.customer_id = c.customer_id
+LEFT JOIN payments p
+    ON o.order_id = p.order_id
+WHERE p.payment_status IS NULL
+   OR p.payment_status <> 'Paid'
+ORDER BY o.order_id;
+
+
+-- QUERY 12: Discount Usage & Impact Analysis
+SELECT
+    CASE
+        WHEN discount_amount > 0 THEN 'Discounted Order'
+        ELSE 'Full Price Order'
+    END AS pricing_type,
+    COUNT(order_id) AS order_count,
+    ROUND(AVG(subtotal), 2) AS avg_subtotal,
+    ROUND(AVG(discount_amount), 2) AS avg_discount,
+    ROUND(AVG(total_amount), 2) AS avg_final_total
+FROM orders
+WHERE order_status <> 'Cancelled'
+GROUP BY pricing_type
+ORDER BY avg_final_total DESC;
+
+
+-- QUERY 13: Popular Cuisine Types by City
+SELECT
+    r.city,
+    r.cuisine_type,
+    COUNT(o.order_id) AS total_delivered_orders,
+    SUM(o.total_amount) AS total_revenue
+FROM restaurants r
+JOIN orders o
+    ON r.restaurant_id = o.restaurant_id
+WHERE o.order_status = 'Delivered'
+GROUP BY
+    r.city,
+    r.cuisine_type
+HAVING COUNT(o.order_id) >= 1
+ORDER BY r.city, total_revenue DESC;
+
+
+-- QUERY 14: Most Expensive Menu Item per Restaurant
+WITH RankedMenu AS (
+    SELECT
+        r.restaurant_name,
+        m.item_name,
+        m.category,
+        m.price,
+        RANK() OVER (
+            PARTITION BY m.restaurant_id
+            ORDER BY m.price DESC
+        ) AS price_rank
+    FROM menu_items m
+    JOIN restaurants r
+        ON m.restaurant_id = r.restaurant_id
+)
+SELECT
+    restaurant_name,
+    item_name,
+    category,
+    price
+FROM RankedMenu
+WHERE price_rank = 1
+ORDER BY price DESC;
+
+
+-- QUERY 15: Customers with No Orders
+SELECT
+    c.customer_id,
+    c.full_name,
+    c.email,
+    c.phone,
+    c.created_at
+FROM customers c
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL
+ORDER BY c.customer_id;
