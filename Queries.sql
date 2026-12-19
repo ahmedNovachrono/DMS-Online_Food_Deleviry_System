@@ -122,7 +122,7 @@ JOIN restaurants AS r ON r.restaurant_id = o.restaurant_id
 
 --Query 8: Payments by Restaurant
 SELECT * FROM payments WHERE order_id IN ( SELECT order_id FROM order_items WHERE item_id IN (
-SELECT m.item_id FROM menu_items AS m JOIN restaurants AS r ON m.restaurant_id = r.restaurant_id WHERE r.restaurant_name = 'Mediterranean Grill'));
+SELECT m.item_id FROM menu_items AS m JOIN restaurants AS r ON m.restaurant_id = r.restaurant_id WHERE r.restaurant_name = 'Sultan Grill'));
 
 
 -- QUERY 9: Restaurant Performance Including Zero-Order Restaurants
