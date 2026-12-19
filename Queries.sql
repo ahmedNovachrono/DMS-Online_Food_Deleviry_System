@@ -107,16 +107,19 @@ ORDER BY
     total_amount DESC;
 
 
-
+--Query 6: Order Details
 SELECT o.order_id, o.order_status, r.restaurant_name, c.full_name, o.total_amount FROM Orders AS o
 JOIN restaurants AS r ON r.restaurant_id = o.restaurant_id
 JOIN customers AS c ON c.customer_id = o.customer_id
 
 
+--Query 7: Detailed Order Items
 SELECT oi.quantity, oi.unit_price, oi.line_total, i.item_name, i.description, i.is_available, o.discount_amount, r.restaurant_name FROM order_items AS oi
 JOIN menu_items AS i ON i.item_id = oi.item_id
 JOIN orders AS o ON o.order_id = oi.order_id 
 JOIN restaurants AS r ON r.restaurant_id = o.restaurant_id 
 
+
+--Query 8: Payments by Restaurant
 SELECT * FROM payments WHERE order_id IN ( SELECT order_id FROM order_items WHERE item_id IN (
-SELECT m.item_id FROM menu_items AS m JOIN restaurants AS r ON m.restaurant_id = r.restaurant_id WHERE r.restaurant_name = 'Sultan Grill'));
+SELECT m.item_id FROM menu_items AS m JOIN restaurants AS r ON m.restaurant_id = r.restaurant_id WHERE r.restaurant_name = 'Mediterranean Grill'));
