@@ -23,7 +23,7 @@ As the repository owner (**Ahmedsafieldin Ali**), my primary contributions to th
 | [`DDL.sql`](./DDL.sql) | Schema definition (`CREATE TABLE` statements, identity keys, foreign key actions, and constraints). |
 | [`DML.sql`](./DML.sql) | Data manipulation script (`INSERT` sample records, `UPDATE` workflows, and cascading `DELETE` demonstration). |
 | [`Queries.sql`](./Queries.sql) | 15 analytical and operational SQL queries covering joins, aggregations, CTEs, subqueries, and window functions. |
-| `screenshots` | Execution result screenshots captured from the Supabase SQL Editor. |
+| [`screenshots`](./schreenshots) | Execution result screenshots captured from the Supabase SQL Editor. |
 
 ---
 
